@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Italia: anziani e ragazzi per provincia, 2016–2026</title>
+<style>
+:root{color-scheme:light;--surface:#fff;--page:#f6f6f4;--text:#191919;--text2:#666;--line:#e3e3e0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:28px 20px 48px}
+h1{font-size:26px;margin:0 0 6px;font-weight:650}
+.lead{color:var(--text2);margin:0 0 22px;max-width:75ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 16px 12px}
+.card h2{font-size:16px;margin:0 0 2px;font-weight:650}
+.card .sub{color:var(--text2);font-size:13px;margin:0 0 8px;min-height:2.9em}
+svg{display:block;width:100%;height:auto}
+path.p{stroke:var(--surface);stroke-width:.6;stroke-linejoin:round;cursor:pointer}
+path.p:hover,path.p.hl{stroke:#191919;stroke-width:1.6}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--text);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.legend i{width:14px;height:14px;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,.12)}
+.ext{font-size:12.5px;color:var(--text2);margin:8px 0 0}
+#tip{position:fixed;pointer-events:none;background:#191919;color:#fff;padding:8px 10px;border-radius:8px;font-size:12.5px;line-height:1.4;opacity:0;transition:opacity .08s;z-index:9;max-width:260px}
+#tip b{font-size:13.5px}#tip table{border-collapse:collapse;margin-top:4px}#tip td{padding:0 0 0 10px;text-align:right;font-variant-numeric:tabular-nums}#tip td:first-child{padding:0;text-align:left;color:#cfcfcf}
+details{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+summary{cursor:pointer;font-weight:600}
+table.t{border-collapse:collapse;width:100%;margin-top:10px;font-size:13px;font-variant-numeric:tabular-nums}
+table.t th,table.t td{padding:4px 8px;text-align:right;border-bottom:1px solid var(--line)}
+table.t th:first-child,table.t td:first-child{text-align:left}
+table.t th{cursor:pointer;color:var(--text2);font-weight:600;white-space:nowrap;user-select:none}
+.note{color:var(--text2);font-size:13px;margin-top:18px;max-width:90ch}
+</style></head><body><main>
+<h1>Italia: anziani e ragazzi per provincia</h1>
+<p class="lead">Quota di residenti con 65 anni e più e quota di residenti fra 5 e 18 anni, al 1° gennaio 2026, e variazione in punti percentuali rispetto al 1° gennaio 2016. Passare il puntatore su una provincia per i valori.</p>
+<div class="grid" id="grid"></div>
+<details><summary>Tabella dei dati (107 province)</summary><table class="t" id="tab"></table></details>
+<p class="note"><b>Fonte.</b> Istat, demo.istat.it: «Popolazione residente per età e sesso al 1° gennaio 2026 (stima)», per provincia; «Ricostruzione della popolazione intercensuaria», popolazione al 1° gennaio 2016 per età e provincia. Confini: Istat, confini delle unità amministrative al 1° gennaio 2024, versione generalizzata. Dati scaricati ed elaborati il 5 dicembre 2026.<br>
+<b>Note.</b> Il dato 2026 è una stima provvisoria. Le classi sono 65 anni e più e 5–18 anni compiuti, estremi inclusi. La variazione è la differenza fra le due quote, in punti percentuali. La Sardegna è rappresentata con le cinque province in vigore fino al 2025, come nei dati.</p>
+</main><div id="tip"></div>
+<script>
+/*DATA*/
+const BLUE=["#cce3fd","#84b9f3","#338ced","#1757ac","#0e3d7e"], OR=["#fde4d5","#f7b48c","#ef7f43","#c4551a","#7f330b"];
+const f1=x=>x.toFixed(1).replace(".",","), sg=x=>(x>0?"+":x<0?"−":"")+f1(Math.abs(x));
+P.forEach(p=>{p.do=+(p.o26-p.o16).toFixed(2);p.dy=+(p.y26-p.y16).toFixed(2)});
+const M=[
+ {k:"o26",t:"65 anni e più, 2026",s:`Quota sulla popolazione residente. Italia: ${f1(IT.o26)}%.`,col:BLUE,br:[23,25,27,29],lab:["meno di 23%","23–25%","25–27%","27–29%","29% e oltre"],fmt:v=>f1(v)+"%"},
+ {k:"do",t:"65 anni e più, variazione 2016–2026",s:`Punti percentuali. Italia: da ${f1(IT.o16)}% a ${f1(IT.o26)}% (${sg(IT.o26-IT.o16)}). Cresce in tutte le province.`,col:BLUE,br:[1.5,2.5,3.5,4.5],lab:["meno di +1,5","+1,5 – +2,5","+2,5 – +3,5","+3,5 – +4,5","+4,5 e oltre"],fmt:v=>sg(v)+" punti"},
+ {k:"y26",t:"5–18 anni, 2026",s:`Quota sulla popolazione residente. Italia: ${f1(IT.y26)}%.`,col:OR,br:[11,11.75,12.5,13.25],lab:["meno di 11%","11–11,75%","11,75–12,5%","12,5–13,25%","13,25% e oltre"],fmt:v=>f1(v)+"%"},
+ {k:"dy",t:"5–18 anni, variazione 2016–2026",s:`Punti percentuali. Italia: da ${f1(IT.y16)}% a ${f1(IT.y26)}% (${sg(IT.y26-IT.y16)}). Più scuro = calo più forte.`,col:OR,neg:true,br:[0.5,1,1.5,2],lab:["calo sotto 0,5 (o stabile)","−0,5 – −1","−1 – −1,5","−1,5 – −2","−2 e oltre"],fmt:v=>sg(v)+" punti"}];
+const tip=document.getElementById("tip"), grid=document.getElementById("grid"), NS="http://www.w3.org/2000/svg";
+function cls(m,v){const x=m.neg?-v:v;let i=0;while(i<m.br.length&&x>=m.br[i])i++;return i}
+function show(e,p){tip.innerHTML=`<b>${p.n}</b><table><tr><td></td><td>2016</td><td>2026</td><td>var.</td></tr><tr><td>65 e più</td><td>${f1(p.o16)}%</td><td>${f1(p.o26)}%</td><td>${sg(p.do)}</td></tr><tr><td>5–18 anni</td><td>${f1(p.y16)}%</td><td>${f1(p.y26)}%</td><td>${sg(p.dy)}</td></tr><tr><td>Residenti</td><td colspan="3">${p.t26.toLocaleString("it-IT")}</td></tr></table>`;
+ tip.style.opacity=1;const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+h>innerHeight-8)y=e.clientY-h-14;tip.style.left=x+"px";tip.style.top=y+"px"}
+function hl(c,on){document.querySelectorAll('path[data-c="'+c+'"]').forEach(n=>n.classList.toggle("hl",on))}
+M.forEach(m=>{const card=document.createElement("section");card.className="card";
+ const s=[...P].sort((a,b)=>a[m.k]-b[m.k]),lo=s[0],hi=s[s.length-1];
+ card.innerHTML=`<h2>${m.t}</h2><p class="sub">${m.s}</p>`;
+ const svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox",`0 0 ${VB[0]} ${VB[1]}`);svg.setAttribute("role","img");svg.setAttribute("aria-label",m.t+", mappa per provincia");
+ P.forEach(p=>{const n=document.createElementNS(NS,"path");n.setAttribute("d",p.d);n.setAttribute("class","p");n.dataset.c=p.c;n.setAttribute("fill",m.col[cls(m,p[m.k])]);
+  n.addEventListener("mousemove",e=>show(e,p));n.addEventListener("mouseenter",()=>hl(p.c,true));n.addEventListener("mouseleave",()=>{hl(p.c,false);tip.style.opacity=0});svg.appendChild(n)});
+ card.appendChild(svg);
+ const cnt=m.col.map((_,i)=>P.filter(p=>cls(m,p[m.k])==i).length);
+ const lg=document.createElement("div");lg.className="legend";lg.innerHTML=m.col.map((c,i)=>`<span><i style="background:${c}"></i>${m.lab[i]} <span style="color:var(--text2)">(${cnt[i]})</span></span>`).join("");card.appendChild(lg);
+ const ex=document.createElement("p");ex.className="ext";ex.textContent=`Minimo: ${lo.n} ${m.fmt(lo[m.k])}. Massimo: ${hi.n} ${m.fmt(hi[m.k])}.`;card.appendChild(ex);grid.appendChild(card)});
+const cols=[["n","Provincia"],["o16","65+ 2016"],["o26","65+ 2026"],["do","var. 65+"],["y16","5–18 2016"],["y26","5–18 2026"],["dy","var. 5–18"]];let sk="o26",sd=-1;
+function tab(){const r=[...P].sort((a,b)=>sk=="n"?sd*a.n.localeCompare(b.n):sd*(a[sk]-b[sk]));
+ document.getElementById("tab").innerHTML="<tr>"+cols.map(c=>`<th data-k="${c[0]}">${c[1]}${c[0]==sk?(sd>0?" ▲":" ▼"):""}</th>`).join("")+"</tr>"+r.map(p=>`<tr><td>${p.n}</td><td>${f1(p.o16)}</td><td>${f1(p.o26)}</td><td>${sg(p.do)}</td><td>${f1(p.y16)}</td><td>${f1(p.y26)}</td><td>${sg(p.dy)}</td></tr>`).join("")}
+document.getElementById("tab").addEventListener("click",e=>{const k=e.target.dataset.k;if(!k)return;if(k==sk)sd=-sd;else{sk=k;sd=k=="n"?1:-1}tab()});tab();
+</script></body></html>

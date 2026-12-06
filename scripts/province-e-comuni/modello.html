@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Italia: ragazzi e anziani per provincia e per comune, 2016–2026</title>
+<style>
+:root{color-scheme:light;--surface:#fff;--page:#f6f6f4;--text:#191919;--text2:#666;--line:#e3e3e0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:28px 20px 48px}
+h1{font-size:26px;margin:0 0 6px;font-weight:650}
+.intro{margin-top:14px}.intro p{margin:0 0 4px;max-width:95ch;font-size:15.5px}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--text2);margin:0 0 6px}
+.ctl button,.ctl input{font:inherit;color:var(--text);background:var(--surface);border:1px solid #c2c2c2;border-radius:6px;padding:4px 10px}
+.ctl button{cursor:pointer;min-width:34px}.ctl input{width:260px}
+#sel{font-size:13px;min-height:1.5em;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 16px 12px}
+.card h2{font-size:16px;margin:0 0 2px;font-weight:650}
+.card .ctl{float:right;margin:0 0 4px 10px;flex-wrap:nowrap}
+.card .sub{color:var(--text2);font-size:13px;margin:0 0 8px;min-height:2.9em}
+svg.map{display:block;width:100%;height:auto;cursor:grab;touch-action:none;background:var(--surface)}
+svg.map.drag{cursor:grabbing}
+svg.map path.c{stroke-width:3;stroke-linejoin:round}
+svg.map path.p{stroke:#fff;stroke-width:.8;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+svg.map path.pb{fill:none;stroke:#fff;stroke-width:1;vector-effect:non-scaling-stroke;pointer-events:none;stroke-linejoin:round}
+svg.map path.hl{fill:none;stroke:#191919;stroke-width:2;vector-effect:non-scaling-stroke;pointer-events:none;stroke-linejoin:round}
+svg.map g.cap{pointer-events:none}
+svg.map g.cap text{fill:#191919;stroke:#fff;paint-order:stroke;stroke-linejoin:round;font-weight:600}
+svg.map g.cap circle{fill:#191919;stroke:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.legend i{width:14px;height:14px;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,.12)}
+.legend i.h{background:repeating-linear-gradient(45deg,#fff 0 2px,#9a9a96 2px 3px)}
+.ext{font-size:12.5px;color:var(--text2);margin:8px 0 0}
+#tip{position:fixed;pointer-events:none;background:#191919;color:#fff;padding:8px 10px;border-radius:8px;font-size:12.5px;line-height:1.4;opacity:0;transition:opacity .08s;z-index:9;max-width:340px}
+#tip b{font-size:13.5px}#tip table{border-collapse:collapse;margin-top:4px}#tip td{padding:0 0 0 10px;text-align:right;font-variant-numeric:tabular-nums}#tip td:first-child{padding:0;text-align:left;color:#cfcfcf}
+h2.sec{font-size:13px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--text2);margin:26px 0 10px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.box h3{font-size:17px;margin:0;font-weight:650}.box .cap{font-size:12.5px;color:var(--text2);margin:0 0 12px}
+.hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.ranks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:760px){.hero,.areas,.ranks{grid-template-columns:minmax(0,1fr)}}
+.tile{border-left:4px solid var(--ink);padding:2px 0 2px 14px;font-variant-numeric:tabular-nums}
+.tile .tl{font-size:13px;font-weight:650;color:var(--text2)}
+.tile .big{font-size:34px;font-weight:650;line-height:1.15;letter-spacing:-.01em}
+.tile .tr,.tile .tq{font-size:13px;color:var(--text2)}.tile .tq b{color:var(--text)}
+.tile .tv{font-size:13px;margin:7px 0 5px}
+.pill{display:inline-block;background:#f0f0ed;border-radius:999px;padding:2px 10px;font-weight:650;margin-right:6px}
+.areas .tile{margin-top:14px}.areas .tile .big{font-size:23px}
+.box ol{list-style:none;margin:0;padding:0}
+.box li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.box li .rk{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-weight:650;font-size:13px;display:flex;align-items:center;justify-content:center}
+.box li .rb{flex:1;min-width:0}.box li .rn{display:flex;justify-content:space-between;gap:10px;font-size:15px}.box li .rn span{font-weight:650;white-space:nowrap}
+.box li .bar{height:5px;background:#f0f0ed;border-radius:3px;margin:5px 0 6px}.box li .bar i{display:block;height:100%;border-radius:3px;background:var(--ink)}
+.box li .rd{font-size:12.5px;color:var(--text2)}.box li .rd b{color:var(--text);font-weight:600}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:760px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{margin-bottom:8px}.notes p{font-size:13px;color:var(--text2);margin:0 0 8px}.notes p:last-child{margin:0}
+</style></head><body><main>
+<h1>Italia: ragazzi e anziani per provincia e per comune</h1>
+<section class="box intro"><p>Di quanto è cambiato, fra il 1° gennaio 2016 e il 1° gennaio 2026, il numero dei residenti che hanno fra 5 e 18 anni e di quelli che hanno 65 anni e più. In cima i numeri per l'Italia e per le tre ripartizioni e le province agli estremi; sotto, le mappe, a sinistra per provincia e a destra per comune, con le stesse classi di colore: passare il puntatore su una provincia o su un comune per i valori.</p>
+<div class="legend"><span><i style="background:#c32f33"></i>ragazzi, 5–18 anni</span><span><i style="background:#1757ac"></i>anziani, 65 anni e più</span><span><i style="background:#b5b5b0"></i>sulle mappe: variazione di segno opposto a quello nazionale</span></div></section>
+<h2 class="sec">L'Italia, il Nord, il Centro, il Sud e le Isole</h2>
+<div id="top"></div>
+<h2 class="sec">Le province agli estremi</h2>
+<div class="ranks" id="ranks"></div>
+<h2 class="sec">Le mappe</h2>
+<div class="ctl"><span>Cerca un comune</span><input id="q" list="dl" placeholder="per esempio Firenze (FI)" autocomplete="off"><datalist id="dl"></datalist>
+<button id="zr" style="margin-left:14px">Tutte le mappe: tutta l'Italia</button><span>Ogni mappa si ingrandisce con i suoi pulsanti e si sposta trascinandola.</span></div>
+<p id="sel"></p>
+<div class="grid" id="grid"></div>
+<h2 class="sec">Fonte e metodo</h2>
+<div class="notes">
+<section class="box"><h3>Fonte</h3><p>Istat, demo.istat.it: «Popolazione residente per età e sesso al 1° gennaio 2026 (stima)», per comune; «Ricostruzione della popolazione intercensuaria», popolazione al 1° gennaio 2016 per età e comune.</p><p>Confini: Istat, confini delle unità amministrative al 1° gennaio 2024, versione generalizzata.</p><p>Dati scaricati il 5 e il 6 dicembre 2026, elaborati il 6 dicembre 2026. Il dato 2026 è una stima provvisoria.</p></section>
+<section class="box"><h3>Classi d'età e misure</h3><p>Le classi sono 5–18 anni compiuti e 65 anni e più, estremi inclusi.</p><p>La percentuale sui residenti (quota) è il numero di residenti della classe d'età diviso per il totale dei residenti; i punti indicati accanto sono la differenza fra le due percentuali arrotondate.</p><p>La variazione percentuale è la differenza fra il numero di persone del 2026 e quello del 2016, divisa per il numero del 2016: è la misura delle mappe e delle graduatorie.</p><p>Le mappe per provincia e per comune usano le stesse soglie: nei comuni i valori sono più dispersi e le classi estreme sono più affollate. Nei comuni piccoli poche persone spostano molto la percentuale: dove la classe d'età contava meno di 30 persone nel 2016 la variazione non è calcolata e il comune è tratteggiato.</p><p>Il riquadro che compare al passaggio del puntatore riporta la classe d'età della mappa e i residenti, con le rispettive variazioni.</p></section>
+<section class="box"><h3>Comuni e province</h3><p>I comuni sono quelli dei confini 2024; per confrontare i due anni sugli stessi territori, i comuni nati o fusi nel periodo sono riuniti: Mappano con Borgaro Torinese, Caselle Torinese, Leini e Settimo Torinese; Trapani con Misiliscemi; Sovizzo con Gambugliano; Alano di Piave con Quero Vas (Setteville); Carceri con Vighizzolo d'Este (Santa Caterina d'Este). Ne risultano <span id="nu"></span> unità.</p><p>I valori provinciali sono la somma dei comuni, anche per il 2016, entro i confini 2024: per questo le quote 2016 di Pesaro e Urbino e di Rimini differiscono di 0,01 punti da quelle della pagina per provincia. La Sardegna è rappresentata con le cinque province in vigore fino al 2025.</p><p>La somma dei comuni coincide con i totali nazionali dei due anni.</p></section>
+<section class="box"><h3>Ripartizioni, graduatorie e capoluoghi</h3><p>Il Nord comprende Piemonte, Valle d'Aosta, Lombardia, Liguria, Trentino-Alto Adige, Veneto, Friuli-Venezia Giulia ed Emilia-Romagna; il Centro Toscana, Umbria, Marche e Lazio; il Sud e le Isole le altre regioni.</p><p>Le province agli estremi sono ordinate secondo la variazione percentuale del numero di persone, la stessa misura delle mappe.</p><p>Sulle mappe sono scritti i nomi dei capoluoghi di provincia, nel centro del comune; dove i capoluoghi sono più d'uno sono indicati tutti (Pesaro e Urbino; Forlì e Cesena; Barletta, Andria e Trani). Quando due nomi si sovrapporrebbero resta quello del comune più popoloso: gli altri compaiono ingrandendo la mappa.</p></section>
+</div>
+</main><div id="tip"></div>
+<script>
+/*DATA*/
+const BLUE=["#cce3fd","#84b9f3","#338ced","#1757ac","#0e3d7e"], RED=["#fbd5d1","#f29c98","#e25a59","#b4282c","#7f1518"], GREY="#b5b5b0";
+const n0=x=>String(Math.round(x)).replace(/\B(?=(\d{3})+$)/g,"."), sn=x=>(x>0?"+":x<0?"−":"")+n0(Math.abs(x));
+const f1=x=>Math.abs(x).toFixed(1).replace(".",","), sg=x=>{x=Math.round(x*10)/10;return (x>0?"+":x<0?"−":"")+f1(x)};
+const K=["t16","t26","o16","o26","y16","y26"];
+// per ogni classe d'età: q = % sui residenti nei due anni; p = variazione % del numero di persone (non calcolata sotto MIN persone nel 2016)
+const MIN=30, r1=x=>Math.round(x*10)/10, sp=x=>{x=r1(x);return (x>0?"+":x<0?"−":"")+f1(x)+"%"}, pct=(a,b)=>sp(100*(b-a)/a);
+function quote(u){for(const k of "oy"){const a=u[k+"16"],b=u[k+"26"];u["q"+k+"16"]=100*a/u.t16;u["q"+k+"26"]=100*b/u.t26;u["p"+k]=a>=MIN?100*(b-a)/a:null}return u}
+// differenza in punti fra le due % sui residenti, calcolata sui valori arrotondati che si leggono accanto
+const pts=(u,k)=>sg(r1(u["q"+k+"26"])-r1(u["q"+k+"16"]));
+const CO=C.map((c,i)=>quote({i,n:c[0],s:c[1],t16:c[2],t26:c[3],o16:c[4],o26:c[5],y16:c[6],y26:c[7],d:c[8],lab:c[0]+" ("+c[1]+")"}));
+const bs={};CO.forEach(c=>{const a=bs[c.s]||(bs[c.s]={t16:0,t26:0,o16:0,o26:0,y16:0,y26:0});K.forEach(k=>a[k]+=c[k])});
+const PV=PR.map((p,i)=>quote({i,n:p[0],s:p[1],d:p[2],lab:p[0],...bs[p[1]]}));
+const IT=quote(Object.fromEntries(K.map(k=>[k,CO.reduce((a,c)=>a+c[k],0)])));
+document.getElementById("nu").textContent=n0(CO.length);
+const CL=[{k:"y",t:"5–18 anni",col:RED,neg:true,br:[5,10,15,20]},
+          {k:"o",t:"65 anni e più",col:BLUE,br:[5,10,15,20]}];
+const LV=[{id:"p",t:"per provincia",U:PV},{id:"c",t:"per comune",U:CO}];
+// le quattro mappe: classe d'età × (provincia, comune)
+const M=[];CL.forEach(cl=>LV.forEach(lv=>{const br=cl.br,s=cl.neg?"−":"+";
+ M.push({cl,lv,br,k:"p"+cl.k,t:`${cl.t}, variazione 2016–2026, ${lv.t}`,
+  s:`Variazione percentuale del numero di persone. Italia: da ${n0(IT[cl.k+"16"])} a ${n0(IT[cl.k+"26"])} (${sp(IT["p"+cl.k])}).${cl.neg?" Più scuro = calo più forte.":""}`,
+  lab:[`0 – ${s}${br[0]}%`,...br.slice(1).map((b,i)=>`${s}${br[i]} – ${s}${b}%`),`${s}${br[3]}% e oltre`,cl.neg?"aumento":"calo"],
+  fmt:sp})}));
+// classi: 0..4 = scala; 5 = variazione di segno opposto (grigio); 6 = classe d'età troppo piccola (tratteggio)
+function cls(m,x){if(x===null)return 6;if(m.cl.neg)x=-x;if(x<0)return 5;let i=0;while(i<m.br.length&&x>=m.br[i])i++;return i}
+const tip=document.getElementById("tip"), grid=document.getElementById("grid"), NS="http://www.w3.org/2000/svg";
+const el=(t,a,par)=>{const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);if(par)par.appendChild(n);return n};
+
+function show(e,u,m){const k=m.cl.k,a=u[k+"16"],b=u[k+"26"];
+ tip.innerHTML=`<b>${u.lab}</b><table><tr><td></td><td>2016</td><td>2026</td><td>var.</td><td>var. %</td></tr><tr><td>${m.cl.t}</td><td>${n0(a)}</td><td>${n0(b)}</td><td>${sn(b-a)}</td><td>${u["p"+k]===null?"n.c.":sp(u["p"+k])}</td></tr><tr><td>Residenti</td><td>${n0(u.t16)}</td><td>${n0(u.t26)}</td><td>${sn(u.t26-u.t16)}</td><td>${pct(u.t16,u.t26)}</td></tr><tr><td>% sui residenti</td><td>${f1(u["q"+k+"16"])}%</td><td>${f1(u["q"+k+"26"])}%</td><td colspan="2">${pts(u,k)} punti</td></tr></table>`;
+ tip.style.opacity=1;const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+h>innerHeight-8)y=e.clientY-h-14;tip.style.left=x+"px";tip.style.top=y+"px"}
+const svgs=[],views=[],hov={p:[],c:[]},pin=[];
+const clear=()=>{tip.style.opacity=0;hov.p.forEach(h=>h.setAttribute("d",""));hov.c.forEach(h=>h.setAttribute("d",""))};
+function setVB(i){svgs[i].setAttribute("viewBox",views[i].join(" "));labels(i)}
+// nomi dei capoluoghi: grandezza costante sullo schermo; dal comune più popoloso, si nasconde il nome che ne coprirebbe un altro
+const FS=10.5,caps=[];
+function labels(i){const vb=views[i],k=vb[2]/(svgs[i].clientWidth||520),put=[];
+ caps[i].forEach(([c,tx],j)=>{const [n,x,y]=CAP[j],sx=(x-vb[0])/k,sy=(y-vb[1])/k,b=[sx-4,sy-FS*.6,sx+7+n.length*FS*.56,sy+FS*.6];
+  const hide=put.some(p=>b[0]<p[2]&&p[0]<b[2]&&b[1]<p[3]&&p[1]<b[3]);c.style.display=tx.style.display=hide?"none":"";if(hide)return;put.push(b);
+  c.setAttribute("r",2.2*k);c.setAttribute("stroke-width",.8*k);tx.setAttribute("x",x+5*k);tx.setAttribute("y",y+FS*.35*k);tx.setAttribute("font-size",FS*k);tx.setAttribute("stroke-width",2.6*k)})}
+addEventListener("resize",()=>svgs.forEach((_,i)=>labels(i)));
+function clamp(vb){vb[0]=Math.min(Math.max(vb[0],0),VB[0]-vb[2]);vb[1]=Math.min(Math.max(vb[1],0),VB[1]-vb[3])}
+function zoom(i,f,cx,cy){const vb=views[i],w=Math.min(VB[0],Math.max(VB[0]/40,vb[2]*f)),h=w*VB[1]/VB[0];cx=cx??vb[0]+vb[2]/2;cy=cy??vb[1]+vb[3]/2;
+ views[i]=[cx-(cx-vb[0])*w/vb[2],cy-(cy-vb[1])*h/vb[3],w,h];clamp(views[i]);setVB(i)}
+M.forEach((m,mi)=>{const card=document.createElement("section");card.className="card";const U=m.lv.U,isP=m.lv.id=="p";
+ card.innerHTML=`<div class="ctl"><button aria-label="Ingrandisci">+</button><button aria-label="Riduci">−</button><button>Tutta l'Italia</button></div><h2>${m.t}</h2><p class="sub">${m.s}</p>`;
+ const [bi,bo,br]=card.querySelectorAll("button");bi.onclick=()=>zoom(mi,.5);bo.onclick=()=>zoom(mi,2);br.onclick=()=>{views[mi]=[0,0,VB[0],VB[1]];setVB(mi)};
+ views.push([0,0,VB[0],VB[1]]);
+ const svg=el("svg",{class:"map",viewBox:views[mi].join(" "),role:"img","aria-label":m.t+", mappa"});svgs.push(svg);
+ const defs=el("defs",{},svg),pt=el("pattern",{id:"h"+mi,width:28,height:28,patternUnits:"userSpaceOnUse",patternTransform:"rotate(45)"},defs);
+ el("rect",{width:28,height:28,fill:"#fff"},pt);el("rect",{width:9,height:28,fill:"#9a9a96"},pt);
+ const colors=[...m.cl.col,GREY,`url(#h${mi})`],cnt=[0,0,0,0,0,0,0],g=isP?el("g",{transform:`scale(${KP})`}):document.createDocumentFragment();
+ U.forEach(u=>{const k=cls(m,u[m.k]);cnt[k]++;const f=colors[k];el("path",isP?{d:u.d,class:"p","data-i":u.i,fill:f}:{d:u.d,class:"c","data-i":u.i,fill:f,stroke:k==6?"#cfcfcb":f,"fill-rule":"evenodd"},g)});
+ svg.appendChild(g);
+ if(isP)hov.p.push(el("path",{class:"hl",d:""},g));else{el("path",{d:PB,class:"pb"},svg);hov.c.push(el("path",{class:"hl",d:""},svg))}
+ pin.push(el("path",{class:"hl",d:"","stroke-width":3},svg));
+ const cg=el("g",{class:"cap"},svg);caps.push(CAP.map(([n,x,y])=>{const c=el("circle",{cx:x,cy:y},cg),tx=el("text",{},cg);tx.textContent=n;return [c,tx]}));
+ let dr=null;
+ svg.addEventListener("pointerdown",e=>{dr={x:e.clientX,y:e.clientY,v:[...views[mi]]};svg.setPointerCapture(e.pointerId);svg.classList.add("drag")});
+ svg.addEventListener("pointermove",e=>{if(dr){const vb=views[mi],k=vb[2]/svg.clientWidth;vb[0]=dr.v[0]-(e.clientX-dr.x)*k;vb[1]=dr.v[1]-(e.clientY-dr.y)*k;clamp(vb);setVB(mi);tip.style.opacity=0;return}
+  const t=document.elementFromPoint(e.clientX,e.clientY),i=t&&t.dataset?t.dataset.i:undefined;
+  if(i===undefined||t.ownerSVGElement!==svg){clear();return}
+  const u=U[i];hov[isP?"c":"p"].forEach(h=>h.setAttribute("d",""));hov[m.lv.id].forEach(h=>h.setAttribute("d",u.d));show(e,u,m)});
+ const end=()=>{dr=null;svg.classList.remove("drag")};svg.addEventListener("pointerup",end);svg.addEventListener("pointercancel",end);
+ svg.addEventListener("pointerleave",()=>{if(!dr)clear()});
+ svg.addEventListener("dblclick",e=>{const r=svg.getBoundingClientRect(),vb=views[mi];zoom(mi,.5,vb[0]+(e.clientX-r.left)/r.width*vb[2],vb[1]+(e.clientY-r.top)/r.height*vb[3])});
+ card.appendChild(svg);
+ const lg=document.createElement("div");lg.className="legend";lg.innerHTML=m.lab.map((l,i)=>`<span><i style="background:${colors[i]}"></i>${l} <span style="color:var(--text2)">(${n0(cnt[i])})</span></span>`).join("")+(cnt[6]?`<span><i class="h"></i>meno di ${MIN} persone della classe d'età nel 2016 <span style="color:var(--text2)">(${n0(cnt[6])})</span></span>`:"");card.appendChild(lg);
+ const s=U.filter(u=>u[m.k]!==null).sort((a,b)=>a[m.k]-b[m.k]),lo=s[0],hi=s[s.length-1];
+ const ex=document.createElement("p");ex.className="ext";ex.textContent=`Minimo: ${lo.lab} ${m.fmt(lo[m.k])}. Massimo: ${hi.lab} ${m.fmt(hi[m.k])}.`;card.appendChild(ex);grid.appendChild(card);labels(mi)});
+document.getElementById("zr").onclick=()=>svgs.forEach((_,i)=>{views[i]=[0,0,VB[0],VB[1]];setVB(i)});
+// riquadri in cima: Italia e ripartizioni, poi le province agli estremi
+const INK={y:"#c32f33",o:"#1757ac",t:"#8a8a86"}, RG=[...CL,{k:"t",t:"Residenti"}];
+const NORD=new Set("TO VC NO CN AT AL BI VB AO VA CO SO MI BG BS PV CR MN LC LO MB GE IM SP SV BZ TN VR VI BL TV VE PD RO UD GO TS PN PC PR RE MO BO FE RA FC RN".split(" "));
+const CENTRO=new Set("MS LU PT FI LI PI AR SI GR PO PG TR PU AN MC AP FM VT RI RM LT FR".split(" "));
+const AREE=[["Nord",p=>NORD.has(p.s)],["Centro",p=>CENTRO.has(p.s)],["Sud e Isole",p=>!NORD.has(p.s)&&!CENTRO.has(p.s)]].map(([n,f])=>{const ps=PV.filter(f),u={n,np:ps.length};K.forEach(k=>u[k]=ps.reduce((a,p)=>a+p[k],0));return quote(u)});
+function tile(u,c){const a=u[c.k+"16"],b=u[c.k+"26"];
+ return `<div class="tile" style="--ink:${INK[c.k]}"><div class="tl">${c.t}</div><div class="big">${n0(b)}</div><div class="tr">nel 2026 · nel 2016 erano ${n0(a)}</div><div class="tv"><span class="pill">${b>a?"▲":b<a?"▼":""} ${pct(a,b)}</span>${sn(b-a)} persone</div>`+
+  (c.k=="t"?"":`<div class="tq"><b>${f1(u["q"+c.k+"26"])}%</b> dei residenti · era ${f1(u["q"+c.k+"16"])}% (${pts(u,c.k)} punti)</div>`)+`</div>`}
+document.getElementById("top").innerHTML=`<section class="box"><h3>Italia</h3><p class="cap">Residenti al 1° gennaio 2026 e confronto con il 1° gennaio 2016</p><div class="hero">${RG.map(c=>tile(IT,c)).join("")}</div></section>`+
+ `<div class="areas">${AREE.map(u=>`<section class="box"><h3>${u.n}</h3><p class="cap" style="margin:0">${u.np} province</p>${RG.map(c=>tile(u,c)).join("")}</section>`).join("")}</div>`;
+document.getElementById("ranks").innerHTML=CL.map(c=>{const k="p"+c.k,s=[...PV].sort((a,b)=>a[k]-b[k]),mx=Math.max(...PV.map(p=>Math.abs(p[k]))),lo=s.slice(0,5),hi=s.slice(-5).reverse();
+ return (c.neg?[["dove calano di più",lo],["dove calano di meno",hi]]:[["dove aumentano di più",hi],["dove aumentano di meno",lo]]).map(([h,ps])=>
+  `<section class="box" style="--ink:${INK[c.k]}"><h3>${c.t}: ${h}</h3><p class="cap">Le cinque province in ordine di variazione percentuale del numero di persone, 2016–2026</p><ol>${ps.map((p,i)=>
+   `<li><span class="rk">${i+1}</span><div class="rb"><div class="rn"><b>${p.n}</b><span>${sp(p[k])}</span></div><div class="bar"><i style="width:${100*Math.abs(p[k])/mx}%"></i></div><div class="rd">${c.t}: <b>${n0(p[c.k+"16"])} → ${n0(p[c.k+"26"])}</b> (${sn(p[c.k+"26"]-p[c.k+"16"])} persone) · % sui residenti: <b>${f1(p["q"+c.k+"16"])}% → ${f1(p["q"+c.k+"26"])}%</b><br>Residenti: <b>${n0(p.t16)} → ${n0(p.t26)}</b> (${pct(p.t16,p.t26)})</div></div></li>`).join("")}</ol></section>`).join("")}).join("");
+// ricerca
+const dl=document.getElementById("dl"),by={};CO.forEach(c=>{by[c.lab.toLowerCase()]=c});dl.innerHTML=CO.map(c=>`<option value="${c.lab.replace(/"/g,"&quot;")}">`).join("");
+const sel=document.getElementById("sel");
+document.getElementById("q").addEventListener("change",e=>{const v=e.target.value.trim().toLowerCase(),c=by[v]||CO.find(c=>c.n.toLowerCase()==v);
+ if(!v){pin.forEach(h=>h.setAttribute("d",""));sel.textContent="";return}
+ if(!c){sel.textContent="Comune non trovato: scegliere un nome dall'elenco.";return}
+ pin.forEach(h=>h.setAttribute("d",c.d));const b=pin[0].getBBox(),w=Math.max(VB[0]/10,Math.max(b.width,b.height*VB[0]/VB[1])*4),h=w*VB[1]/VB[0];
+ svgs.forEach((_,i)=>{views[i]=[b.x+b.width/2-w/2,b.y+b.height/2-h/2,w,h];clamp(views[i]);setVB(i)});
+ sel.innerHTML="";const s=document.createElement("b");s.textContent=c.lab;sel.append(s," evidenziato nelle quattro mappe.")});
+</script></body></html>
